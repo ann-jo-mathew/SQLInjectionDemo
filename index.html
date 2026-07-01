@@ -15,8 +15,8 @@
         <div id="presentation-container" class="active">
             <div class="slide-container">
                 
-                <!-- SLIDE 1 -->
-                <div class="slide active" data-slide="1">
+                <!-- SLIDE 1: Title -->
+                <div class="slide active" data-slide="1" >
                     <div class="slide-content center-content">
                         <span class="module-badge">Team 1 Presentation</span>
                         <h1 class="slide-title giant">The E-Commerce<br>SQL Injection</h1>
@@ -24,8 +24,8 @@
                     </div>
                 </div>
 
-                <!-- SLIDE 2 -->
-                <div class="slide" data-slide="2">
+                <!-- SLIDE 2: The Scenario -->
+                <div class="slide" data-slide="2" >
                     <div class="slide-content">
                         <h2 class="slide-title">1. The Scenario</h2>
                         <div class="scenario-box">
@@ -40,148 +40,223 @@
                     </div>
                 </div>
 
-                <!-- SLIDE 3 -->
-                <div class="slide" data-slide="3">
+                <!-- SLIDE 3: Attack Surface -->
+                <div class="slide" data-slide="3" >
                     <div class="slide-content">
                         <h2 class="slide-title">2. The Attack Surface</h2>
-                        <p>Where do attackers strike? The attack surface represents all points where an unauthorized user can try to enter or extract data.</p>
-                        <div class="pyramid">
-                            <div class="layer l1">People & Social Engineering</div>
-                            <div class="layer l2">Network Perimeter</div>
-                            <div class="layer l3 highlight">Applications & APIs (Our Focus)</div>
-                            <div class="layer l4">Operating System</div>
-                            <div class="layer l5">Data / Core (The Target)</div>
+                        <p><strong>Attack Surface:</strong> All points where an unauthorized user can try to enter or extract data.</p>
+                        <div class="grid-2">
+                            <div>
+                                <div class="pyramid">
+                                    <div class="layer l1">People</div>
+                                    <div class="layer l2">Network</div>
+                                    <div class="layer l3 highlight">Applications & APIs (Focus)</div>
+                                    <div class="layer l4">OS</div>
+                                    <div class="layer l5">Data (Target)</div>
+                                </div>
+                            </div>
+                            <div class="card card-dark">
+                                <h3>Possible Surfaces & Attacks</h3>
+                                <ul class="large-list" style="text-align: left; font-size: 1rem;">
+                                    <li><strong>SQL Injection (SQLi)</strong></li>
+                                    <li><strong>Cross-Site Scripting (XSS)</strong></li>
+                                    <li><strong>Broken Authentication</strong></li>
+                                    <li><strong>Insecure Direct Object Reference (IDOR)</strong></li>
+                                    <li><strong>DDoS Attacks</strong></li>
+                                </ul>
+                                <div style="text-align: center; font-size: 1rem; line-height: 1.5; margin-top: 1rem; border-top: 1px solid #334155; padding-top: 1rem;">
+                                    User Input → Interfaces → Backend / Database
+                                </div>
+                            </div>
                         </div>
-                        <p class="note">Websites and APIs can contain vulnerabilities such as SQL injection or broken authentication.</p>
                     </div>
                 </div>
 
-                <!-- SLIDE 4 -->
-                <div class="slide" data-slide="4">
+                <!-- SLIDE 4: Active Application Attack -->
+                <div class="slide" data-slide="4" >
                     <div class="slide-content">
                         <h2 class="slide-title">3. Active Application Attacks</h2>
+                        <p>An <strong>Active Attack</strong> modifies or manipulates application behaviour beyond normal use, instead of just eavesdropping (Passive).</p>
                         <div class="grid-2">
                             <div class="card card-dark">
                                 <h3>Passive Attack</h3>
-                                <p>Eavesdropping without altering data (e.g., sniffing).</p>
+                                <p style="font-size: 1rem;">Eavesdropping without altering data (e.g., sniffing).</p>
                             </div>
                             <div class="card card-danger">
-                                <h3>Active Attack ⚡</h3>
-                                <p>Modifying or disrupting data/systems. <strong>SQL Injection is an active attack.</strong> The attacker manipulates the database structure actively to achieve their goals.</p>
+                                <h3>Active Disruption ⚡</h3>
+                                <p style="font-size: 1rem;">The attacker actively submits malicious input to the login form, forcing the application to alter its authentication logic. <strong>SQL Injection is an active attack.</strong></p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SLIDE 5 -->
-                <div class="slide" data-slide="5">
+                <!-- SLIDE 5: Mechanics of SQL Injection -->
+                <div class="slide" data-slide="5" >
                     <div class="slide-content">
                         <h2 class="slide-title">4. Mechanics of SQL Injection</h2>
                         <p>An active attack exploits the application when it blindly trusts user input and concatenates it into a dynamic database query.</p>
-                        <div class="code-block">
-                            <code>// Vulnerable Code Example<br>query = "SELECT * FROM users WHERE username = '" + <strong class="text-warning">userInput</strong> + "'";</code>
+                        <div class="code-block" style="font-size: 1.1rem; padding: 1.5rem; margin-top: 1.5rem;">
+                            <code>query = "SELECT * FROM users WHERE username = '" + <strong class="text-warning">userInput</strong> + "'";</code>
                         </div>
-                        <p>If an attacker inputs <code>' OR '1'='1</code>, the resulting query is fundamentally altered:</p>
-                        <div class="code-block border-danger">
+                        <p style="font-size: 1.1rem; margin-top: 1rem;">If an attacker inputs <code>' OR '1'='1</code>, the resulting query is fundamentally altered:</p>
+                        <div class="code-block border-danger" style="font-size: 1.1rem; padding: 1.5rem; margin-top: 1.5rem;">
                             <code>SELECT * FROM users WHERE username = '' <strong class="text-danger">OR '1'='1'</strong></code>
                         </div>
-                        <p>Since <code>1=1</code> is always true, the authentication is bypassed.</p>
+                        <p style="font-size: 1.1rem; margin-top: 1rem;">Since <code>1=1</code> is true, authentication is bypassed.</p>
                     </div>
                 </div>
 
-                <!-- SLIDE 6 (DEMO TRIGGER) -->
+                <!-- SLIDE 6: Attack Flow -->
                 <div class="slide" data-slide="6">
                     <div class="slide-content center-content">
-                        <h2 class="slide-title">5. Live Demonstration</h2>
+                        <h2 class="slide-title">5. Attack Flow</h2>
+                        <div class="card" style="display: inline-block; text-align: center; padding: 2rem 4rem; font-size: 1.25rem; line-height: 1.8;">
+                            <strong>Attacker</strong><br>
+                            ↓<br>
+                            <strong>Login / URL Input</strong><br>
+                            ↓<br>
+                            <strong>Vulnerable Web Application</strong><br>
+                            ↓<br>
+                            <strong>SQL Query</strong><br>
+                            ↓<br>
+                            <strong>Database</strong><br>
+                            ↓<br>
+                            <strong class="text-danger">Unauthorized Access</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: Live Demonstration -->
+                <div class="slide" data-slide="7" >
+                    <div class="slide-content center-content">
+                        <h2 class="slide-title">6. Live Demonstration</h2>
                         <p class="slide-subtitle">Simulating the Attack Surface Exploitation</p>
-                        <ul style="text-align: left; max-width: 600px; margin: 2rem auto; font-size: 1.2rem; color: var(--text-muted);">
-                            <li>1. Bypass Authentication</li>
-                            <li>2. Access the Store Dashboard</li>
-                            <li>3. Tamper with Product Prices</li>
-                        </ul>
+                        
+                        <div class="grid-2" style="text-align: left; margin: 2rem 0;">
+                            <div class="card">
+                                <h3 class="text-danger" style="font-size: 1.1rem;">1. Login Bypass</h3>
+                                <p style="font-size: 0.9rem;">Manipulate authentication logic using <code>' OR '1'='1</code>.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-danger" style="font-size: 1.1rem;">2. Price Tampering</h3>
+                                <p style="font-size: 0.9rem;">Active disruption of data integrity from the dashboard.</p>
+                            </div>
+                        </div>
+                        
                         <button id="startDemoBtn" class="btn-mega">Launch Demo Environment</button>
                     </div>
                 </div>
 
-                <!-- SLIDE 7 -->
-                <div class="slide" data-slide="7">
+                <!-- SLIDE 8: CIA Triad Impact -->
+                <div class="slide" data-slide="8" >
                     <div class="slide-content">
-                        <h2 class="slide-title">6. The Impact: CIA Triad Violated</h2>
-                        <p>Every security control maps back to Confidentiality, Integrity, or Availability. Our demo violated two core pillars:</p>
+                        <h2 class="slide-title">7. The Impact: CIA Triad</h2>
+                        <p>Our demo violated two core pillars of the CIA Triad:</p>
                         <div class="grid-3">
                             <div class="card">
-                                <h3 class="text-danger">Confidentiality (✗ Violated)</h3>
-                                <p>The attacker gained unauthorized access to the admin dashboard, potentially exposing customer PII and financial records.</p>
+                                <h3 class="text-danger" style="font-size: 1.1rem;">Confidentiality (✗)</h3>
+                                <p style="font-size: 0.9rem;">Unauthorized admin access exposes customer PII and financial records.</p>
                             </div>
                             <div class="card">
-                                <h3 class="text-danger">Integrity (✗ Violated)</h3>
-                                <p>The attacker successfully altered the product price in the database. The data is no longer accurate or trustworthy.</p>
+                                <h3 class="text-danger" style="font-size: 1.1rem;">Integrity (✗)</h3>
+                                <p style="font-size: 0.9rem;">Altered product prices mean data is no longer accurate or trustworthy.</p>
                             </div>
                             <div class="card">
-                                <h3 class="text-success">Availability (✓ Maintained)</h3>
-                                <p>The system remained online (unlike a DDoS attack), but the data was compromised.</p>
+                                <h3 class="text-success" style="font-size: 1.1rem;">Availability (✓)</h3>
+                                <p style="font-size: 0.9rem;">System remained online, but the data was completely compromised.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SLIDE 8 -->
-                <div class="slide" data-slide="8">
-                    <div class="slide-content">
-                        <h2 class="slide-title">7. The Remedy: Secure SDLC</h2>
-                        <p>Security must be built in at every phase of the Software Development Life Cycle, not bolted on at the end.</p>
-                        <div class="timeline">
-                            <div class="tl-item"><strong>Requirements:</strong> Threat modelling</div>
-                            <div class="tl-item"><strong>Design:</strong> Secure architecture</div>
-                            <div class="tl-item highlight-tl"><strong>Development:</strong> Secure coding standards (Fixing SQLi happens here)</div>
-                            <div class="tl-item"><strong>Testing:</strong> Penetration testing</div>
-                            <div class="tl-item"><strong>Deployment:</strong> Hardened config</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SLIDE 9 -->
+                <!-- SLIDE 9: Secure SDLC -->
                 <div class="slide" data-slide="9">
                     <div class="slide-content">
-                        <h2 class="slide-title">8. Input Validation (Server-Side)</h2>
+                        <h2 class="slide-title">8. Secure SDLC Lifecycle</h2>
+                        <p>Security is <strong>integrated throughout development</strong> rather than added at the end.</p>
+                        <div class="timeline" style="margin-top: 1rem;">
+                            <div class="tl-item" style="padding-bottom: 0.8rem;"><strong>Requirements:</strong> Threat modelling</div>
+                            <div class="tl-item" style="padding-bottom: 0.8rem;"><strong>Design:</strong> Secure architecture</div>
+                            <div class="tl-item highlight-tl" style="padding-bottom: 0.8rem;"><strong>Development:</strong> Secure coding standards (Fixing SQLi happens here)</div>
+                            <div class="tl-item" style="padding-bottom: 0.8rem;"><strong>Testing:</strong> Penetration testing</div>
+                            <div class="tl-item" style="padding-bottom: 0.8rem;"><strong>Deployment & Maintenance:</strong> Hardened configuration</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 10: Server-Side Input Validation -->
+                <div class="slide" data-slide="10">
+                    <div class="slide-content">
+                        <h2 class="slide-title">9. Server-Side Input Validation</h2>
                         <p>Sanitize ALL user input on the server-side. Never trust client-side data.</p>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border-color);">
+                                    <th style="padding: 1rem; color: var(--text-color);">Feature</th>
+                                    <th style="padding: 1rem; color: var(--success);">Allow-list (Recommended)</th>
+                                    <th style="padding: 1rem; color: var(--danger);">Block-list (Weaker)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 1rem;"><strong>Approach</strong></td>
+                                    <td style="padding: 1rem;">Strictly define what <em>is</em> allowed.</td>
+                                    <td style="padding: 1rem;">Block known bad characters (e.g., <code>'</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem;"><strong>Security</strong></td>
+                                    <td style="padding: 1rem;">Strong; rejects anything unknown.</td>
+                                    <td style="padding: 1rem;">Weak; attackers bypass filters using obscure syntax.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SLIDE 11: Defence in Depth -->
+                <div class="slide" data-slide="11" >
+                    <div class="slide-content">
+                        <h2 class="slide-title">10. Defence in Depth</h2>
+                        <p>Multiple independent security layers — if one fails, others hold.</p>
                         <div class="grid-2">
-                            <div class="card border-danger">
-                                <h3 class="text-danger">Block-lists (Weak)</h3>
-                                <p>Attempting to block known bad characters (e.g., <code>'</code>, <code>SELECT</code>, <code>--</code>).</p>
-                                <p><em>Why it fails:</em> Attackers constantly find new encodings or obscure syntax to bypass the filter.</p>
+                            <div class="layered-defense" style="margin-top: 1rem;">
+                                <div class="def-layer d1" style="padding: 1rem;"><strong>1:</strong> Parameterized Queries</div>
+                                <div class="def-layer d2" style="padding: 1rem;"><strong>2:</strong> Input Validation</div>
+                                <div class="def-layer d3" style="padding: 1rem;"><strong>3:</strong> Least Privilege</div>
+                                <div class="def-layer d4" style="padding: 1rem;"><strong>4:</strong> WAF & Monitoring</div>
                             </div>
-                            <div class="card border-success">
-                                <h3 class="text-success">Allow-lists (Strong)</h3>
-                                <p>Strictly defining what <em>is</em> allowed.</p>
-                                <p><em>Why it works:</em> If a username must only be alphanumeric, the server immediately rejects any payload containing special characters.</p>
+                            <div class="card card-dark" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1rem;">
+                                <h3>Architecture Flow</h3>
+                                <p style="font-size: 0.9rem;">Input Validation<br>↓<br>Parameterized Queries<br>↓<br>Auth / Permissions<br>↓<br>Logging & Firewall</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SLIDE 10 -->
-                <div class="slide" data-slide="10">
+                <!-- SLIDE 12: Key Takeaways -->
+                <div class="slide" data-slide="12">
                     <div class="slide-content">
-                        <h2 class="slide-title">9. Defence in Depth</h2>
-                        <p>Multiple independent security layers — if one fails, others hold. Never rely on a single control.</p>
-                        <div class="layered-defense">
-                            <div class="def-layer d1"><strong>Layer 1 (Preventive):</strong> Parameterized Queries (Treats input as literal value, not code)</div>
-                            <div class="def-layer d2"><strong>Layer 2 (Preventive):</strong> Strict Allow-list Input Validation</div>
-                            <div class="def-layer d3"><strong>Layer 3 (Preventive):</strong> Principle of Least Privilege (DB user can't drop tables)</div>
-                            <div class="def-layer d4"><strong>Layer 4 (Detective):</strong> Web Application Firewall (WAF) & SIEM monitoring</div>
+                        <h2 class="slide-title">11. Key Takeaways</h2>
+                        <div class="card card-dark">
+                            <ul class="large-list" style="text-align: left; margin-left: 2rem;">
+                                <li>SQL Injection is an <strong>Active Application Attack</strong>.</li>
+                                <li>Every user input is part of the <strong>attack surface</strong>.</li>
+                                <li><strong>Never trust client input.</strong> Validate on the <strong>server</strong>.</li>
+                                <li>Prefer <strong>Allow-lists</strong> over Block-lists.</li>
+                                <li>Apply <strong>Defence in Depth</strong>.</li>
+                                <li>Follow <strong>Secure SDLC</strong> from the beginning.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
 
             </div>
-            
-            <!-- Slide Navigation -->
+<!-- Slide Navigation -->
             <div class="slide-controls">
                 <button id="prevBtn" class="nav-btn">◄ Previous</button>
                 <div class="progress-container">
                     <div class="progress-bar" id="progressBar"></div>
-                    <span id="slideCounter">1 / 10</span>
+                    <span id="slideCounter">1 / 12</span>
                 </div>
                 <button id="nextBtn" class="nav-btn">Next ►</button>
             </div>
@@ -204,6 +279,10 @@
                         </label>
                         <span id="toggleLabel">Vulnerable Mode</span>
                     </div>
+
+                    <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                        Valid credentials: <strong>admin</strong> / <strong>admin123</strong>
+                    </p>
 
                     <form id="loginForm">
                         <div class="input-group">
@@ -248,8 +327,8 @@
                             </div>
                             
                             <div class="tool-group">
-                                <label>Modify Price ($):</label>
-                                <input type="number" id="newPrice" value="1.00" step="0.01" class="form-control">
+                                <label>Modify Price (₹):</label>
+                                <input type="number" id="newPrice" value="100.00" step="0.01" class="form-control">
                             </div>
                             
                             <button id="updatePriceBtn" class="btn-danger w-100">Execute UPDATE Query</button>
@@ -275,7 +354,7 @@
                                     <h4>MacBook Pro M3 Max</h4>
                                     <div class="price-row">
                                         <span class="price-label">Retail:</span>
-                                        <span class="price-val" id="price-prod1">$3,499.00</span>
+                                        <span class="price-val" id="price-prod1">₹2,90,000.00</span>
                                     </div>
                                     <button class="btn-buy" data-id="prod1">Buy Now</button>
                                 </div>
@@ -290,7 +369,7 @@
                                     <h4>iPhone 15 Pro Titanium</h4>
                                     <div class="price-row">
                                         <span class="price-label">Retail:</span>
-                                        <span class="price-val" id="price-prod2">$1,199.00</span>
+                                        <span class="price-val" id="price-prod2">₹1,40,000.00</span>
                                     </div>
                                     <button class="btn-buy" data-id="prod2">Buy Now</button>
                                 </div>
@@ -305,7 +384,7 @@
                                     <h4>Apple Watch Ultra 2</h4>
                                     <div class="price-row">
                                         <span class="price-label">Retail:</span>
-                                        <span class="price-val" id="price-prod3">$799.00</span>
+                                        <span class="price-val" id="price-prod3">₹89,000.00</span>
                                     </div>
                                     <button class="btn-buy" data-id="prod3">Buy Now</button>
                                 </div>

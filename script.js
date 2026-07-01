@@ -2,7 +2,7 @@
 // PRESENTATION LOGIC
 // ==========================================
 let currentSlideIndex = 1;
-const totalSlides = 10;
+const totalSlides = 12;
 const slides = document.querySelectorAll('.slide');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
@@ -79,8 +79,8 @@ returnToPPTBtn.addEventListener('click', () => {
     demoContainer.style.display = 'none';
     presentationContainer.style.display = 'flex';
     
-    // Jump to Slide 7 (The Impact)
-    currentSlideIndex = 7;
+    // Jump to Slide 8 (The Impact)
+    currentSlideIndex = 8;
     updatePresentation();
 });
 
@@ -115,9 +115,9 @@ const sqliPayload = "' OR '1'='1";
 
 // Database State Mock
 const db = {
-    prod1: { name: 'MacBook Pro M3 Max', originalPrice: 3499.00, currentPrice: 3499.00 },
-    prod2: { name: 'iPhone 15 Pro Titanium', originalPrice: 1199.00, currentPrice: 1199.00 },
-    prod3: { name: 'Apple Watch Ultra 2', originalPrice: 799.00, currentPrice: 799.00 }
+    prod1: { name: 'MacBook Pro M3 Max', originalPrice: 290000.00, currentPrice: 290000.00 },
+    prod2: { name: 'iPhone 15 Pro Titanium', originalPrice: 140000.00, currentPrice: 140000.00 },
+    prod3: { name: 'Apple Watch Ultra 2', originalPrice: 89000.00, currentPrice: 89000.00 }
 };
 
 // 1. Login Logic
@@ -165,7 +165,7 @@ form.addEventListener('submit', (e) => {
     returnToPPTBtn.style.display = 'none'; // Ensure hide
 
     if (isSecure) {
-        if (userVal === "admin" && passVal === "password123") {
+        if (userVal === "admin" && passVal === "admin123") {
             showModal('Login Successful', 'Welcome back, admin.', 'secure-success', '✅');
             transitionToDashboard();
         } else {
@@ -175,7 +175,7 @@ form.addEventListener('submit', (e) => {
         if (userVal.includes(sqliPayload) || passVal.includes(sqliPayload)) {
             showModal('SYSTEM COMPROMISED!', 'Authentication bypassed using SQL Injection!', 'success', '⚠️');
             transitionToDashboard();
-        } else if (userVal === "admin" && passVal === "password123") {
+        } else if (userVal === "admin" && passVal === "admin123") {
             showModal('Login Successful', 'Welcome back, admin.', 'secure-success', '✅');
             transitionToDashboard();
         } else {
@@ -210,7 +210,7 @@ updatePriceBtn.addEventListener('click', () => {
     priceEl.classList.add('tampered');
     
     setTimeout(() => {
-        priceEl.textContent = `$${newPrice.toFixed(2)}`;
+        priceEl.textContent = `₹${newPrice.toFixed(2)}`;
         setTimeout(() => priceEl.classList.remove('tampered'), 500);
     }, 200);
 });
@@ -223,11 +223,11 @@ document.querySelectorAll('.btn-buy').forEach(btn => {
         const loss = item.originalPrice - item.currentPrice;
         
         if (item.currentPrice < item.originalPrice) {
-            showModal('Tampered Purchase Complete!', `You bought the ${item.name} for only $${item.currentPrice.toFixed(2)}.<br><br><strong>Financial Impact:</strong> The company lost $${loss.toFixed(2)} due to data tampering.`, 'success', '💸');
+            showModal('Tampered Purchase Complete!', `You bought the ${item.name} for only ₹${item.currentPrice.toFixed(2)}.<br><br><strong>Financial Impact:</strong> The company lost ₹${loss.toFixed(2)} due to data tampering.`, 'success', '💸');
             // Show PPT Return button after successful exploit purchase
             returnToPPTBtn.style.display = 'block';
         } else {
-            showModal('Purchase Complete!', `You bought the ${item.name} for $${item.currentPrice.toFixed(2)}.`, 'secure-success', '🛒');
+            showModal('Purchase Complete!', `You bought the ${item.name} for ₹${item.currentPrice.toFixed(2)}.`, 'secure-success', '🛒');
             returnToPPTBtn.style.display = 'none';
         }
     });
@@ -255,7 +255,7 @@ function resetDemo() {
     // Reset DB and UI Prices
     Object.keys(db).forEach(key => {
         db[key].currentPrice = db[key].originalPrice;
-        document.getElementById(`price-${key}`).textContent = `$${db[key].originalPrice.toFixed(2)}`;
+        document.getElementById(`price-${key}`).textContent = `₹${db[key].originalPrice.toFixed(2)}`;
     });
     
     dashboardSqlQuery.innerHTML = `-- Awaiting action --`;
