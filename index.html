@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce SQLi Presentation & Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ========================================== -->
+        <!-- PRESENTATION MODE                          -->
+        <!-- ========================================== -->
+        <div id="presentation-container" class="active">
+            <div class="slide-container">
+                
+                <!-- SLIDE 1 -->
+                <div class="slide active" data-slide="1">
+                    <div class="slide-content center-content">
+                        <span class="module-badge">Team 1 Presentation</span>
+                        <h1 class="slide-title giant">The E-Commerce<br>SQL Injection</h1>
+                        <p class="slide-subtitle">Application Security Focus</p>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="slide" data-slide="2">
+                    <div class="slide-content">
+                        <h2 class="slide-title">1. The Scenario</h2>
+                        <div class="scenario-box">
+                            <p>A retail web application is targeted by an attacker.</p>
+                            <ul class="large-list">
+                                <li>The attacker modifies URL parameters and input fields.</li>
+                                <li><strong>Goal 1:</strong> Bypass the login screens without valid credentials.</li>
+                                <li><strong>Goal 2:</strong> Tamper with retail product prices in the database.</li>
+                                <li><strong>Goal 3:</strong> View internal, confidential database tables.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide" data-slide="3">
+                    <div class="slide-content">
+                        <h2 class="slide-title">2. The Attack Surface</h2>
+                        <p>Where do attackers strike? The attack surface represents all points where an unauthorized user can try to enter or extract data.</p>
+                        <div class="pyramid">
+                            <div class="layer l1">People & Social Engineering</div>
+                            <div class="layer l2">Network Perimeter</div>
+                            <div class="layer l3 highlight">Applications & APIs (Our Focus)</div>
+                            <div class="layer l4">Operating System</div>
+                            <div class="layer l5">Data / Core (The Target)</div>
+                        </div>
+                        <p class="note">Websites and APIs can contain vulnerabilities such as SQL injection or broken authentication.</p>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4 -->
+                <div class="slide" data-slide="4">
+                    <div class="slide-content">
+                        <h2 class="slide-title">3. Active Application Attacks</h2>
+                        <div class="grid-2">
+                            <div class="card card-dark">
+                                <h3>Passive Attack</h3>
+                                <p>Eavesdropping without altering data (e.g., sniffing).</p>
+                            </div>
+                            <div class="card card-danger">
+                                <h3>Active Attack ⚡</h3>
+                                <p>Modifying or disrupting data/systems. <strong>SQL Injection is an active attack.</strong> The attacker manipulates the database structure actively to achieve their goals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5 -->
+                <div class="slide" data-slide="5">
+                    <div class="slide-content">
+                        <h2 class="slide-title">4. Mechanics of SQL Injection</h2>
+                        <p>An active attack exploits the application when it blindly trusts user input and concatenates it into a dynamic database query.</p>
+                        <div class="code-block">
+                            <code>// Vulnerable Code Example<br>query = "SELECT * FROM users WHERE username = '" + <strong class="text-warning">userInput</strong> + "'";</code>
+                        </div>
+                        <p>If an attacker inputs <code>' OR '1'='1</code>, the resulting query is fundamentally altered:</p>
+                        <div class="code-block border-danger">
+                            <code>SELECT * FROM users WHERE username = '' <strong class="text-danger">OR '1'='1'</strong></code>
+                        </div>
+                        <p>Since <code>1=1</code> is always true, the authentication is bypassed.</p>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6 (DEMO TRIGGER) -->
+                <div class="slide" data-slide="6">
+                    <div class="slide-content center-content">
+                        <h2 class="slide-title">5. Live Demonstration</h2>
+                        <p class="slide-subtitle">Simulating the Attack Surface Exploitation</p>
+                        <ul style="text-align: left; max-width: 600px; margin: 2rem auto; font-size: 1.2rem; color: var(--text-muted);">
+                            <li>1. Bypass Authentication</li>
+                            <li>2. Access the Store Dashboard</li>
+                            <li>3. Tamper with Product Prices</li>
+                        </ul>
+                        <button id="startDemoBtn" class="btn-mega">Launch Demo Environment</button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7 -->
+                <div class="slide" data-slide="7">
+                    <div class="slide-content">
+                        <h2 class="slide-title">6. The Impact: CIA Triad Violated</h2>
+                        <p>Every security control maps back to Confidentiality, Integrity, or Availability. Our demo violated two core pillars:</p>
+                        <div class="grid-3">
+                            <div class="card">
+                                <h3 class="text-danger">Confidentiality (✗ Violated)</h3>
+                                <p>The attacker gained unauthorized access to the admin dashboard, potentially exposing customer PII and financial records.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-danger">Integrity (✗ Violated)</h3>
+                                <p>The attacker successfully altered the product price in the database. The data is no longer accurate or trustworthy.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-success">Availability (✓ Maintained)</h3>
+                                <p>The system remained online (unlike a DDoS attack), but the data was compromised.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 8 -->
+                <div class="slide" data-slide="8">
+                    <div class="slide-content">
+                        <h2 class="slide-title">7. The Remedy: Secure SDLC</h2>
+                        <p>Security must be built in at every phase of the Software Development Life Cycle, not bolted on at the end.</p>
+                        <div class="timeline">
+                            <div class="tl-item"><strong>Requirements:</strong> Threat modelling</div>
+                            <div class="tl-item"><strong>Design:</strong> Secure architecture</div>
+                            <div class="tl-item highlight-tl"><strong>Development:</strong> Secure coding standards (Fixing SQLi happens here)</div>
+                            <div class="tl-item"><strong>Testing:</strong> Penetration testing</div>
+                            <div class="tl-item"><strong>Deployment:</strong> Hardened config</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 9 -->
+                <div class="slide" data-slide="9">
+                    <div class="slide-content">
+                        <h2 class="slide-title">8. Input Validation (Server-Side)</h2>
+                        <p>Sanitize ALL user input on the server-side. Never trust client-side data.</p>
+                        <div class="grid-2">
+                            <div class="card border-danger">
+                                <h3 class="text-danger">Block-lists (Weak)</h3>
+                                <p>Attempting to block known bad characters (e.g., <code>'</code>, <code>SELECT</code>, <code>--</code>).</p>
+                                <p><em>Why it fails:</em> Attackers constantly find new encodings or obscure syntax to bypass the filter.</p>
+                            </div>
+                            <div class="card border-success">
+                                <h3 class="text-success">Allow-lists (Strong)</h3>
+                                <p>Strictly defining what <em>is</em> allowed.</p>
+                                <p><em>Why it works:</em> If a username must only be alphanumeric, the server immediately rejects any payload containing special characters.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 10 -->
+                <div class="slide" data-slide="10">
+                    <div class="slide-content">
+                        <h2 class="slide-title">9. Defence in Depth</h2>
+                        <p>Multiple independent security layers — if one fails, others hold. Never rely on a single control.</p>
+                        <div class="layered-defense">
+                            <div class="def-layer d1"><strong>Layer 1 (Preventive):</strong> Parameterized Queries (Treats input as literal value, not code)</div>
+                            <div class="def-layer d2"><strong>Layer 2 (Preventive):</strong> Strict Allow-list Input Validation</div>
+                            <div class="def-layer d3"><strong>Layer 3 (Preventive):</strong> Principle of Least Privilege (DB user can't drop tables)</div>
+                            <div class="def-layer d4"><strong>Layer 4 (Detective):</strong> Web Application Firewall (WAF) & SIEM monitoring</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Slide Navigation -->
+            <div class="slide-controls">
+                <button id="prevBtn" class="nav-btn">◄ Previous</button>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <span id="slideCounter">1 / 10</span>
+                </div>
+                <button id="nextBtn" class="nav-btn">Next ►</button>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- DEMO MODE                                  -->
+        <!-- ========================================== -->
+        <div id="demo-container" style="display: none;">
+            
+            <!-- VIEW 1: Login Form -->
+            <div class="demo-wrapper" id="loginView">
+                <div class="demo-card">
+                    <h1>E-Commerce Admin Login</h1>
+                    
+                    <div class="toggle-container">
+                        <label class="switch">
+                            <input type="checkbox" id="securityToggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span id="toggleLabel">Vulnerable Mode</span>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label for="username">Username (Try clicking: <code class="payload-hint" id="payloadHint">' OR '1'='1</code>):</label>
+                            <input type="text" id="username" name="username" placeholder="Enter username">
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+
+                    <div id="queryDisplay" class="query-display">
+                        <strong>Simulated Backend Query:</strong><br>
+                        <code id="sqlQuery">SELECT * FROM users WHERE username = '' AND password = ''</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: Store Dashboard -->
+            <div class="demo-wrapper" id="dashboardView" style="display: none; max-width: 1200px;">
+                <div class="dashboard-layout">
+                    
+                    <!-- Sidebar Tools -->
+                    <div class="dashboard-sidebar">
+                        <div class="admin-badge">
+                            <span class="badge danger pulse">UNAUTHORIZED ADMIN</span>
+                        </div>
+                        
+                        <div class="admin-tools">
+                            <h3><span class="icon">⚙️</span> Database Editor</h3>
+                            <p class="tool-desc">Because you bypassed auth, you can alter the database.</p>
+                            
+                            <div class="tool-group">
+                                <label>Select Target Product:</label>
+                                <select id="productSelect" class="form-control">
+                                    <option value="prod1">MacBook Pro M3 Max</option>
+                                    <option value="prod2">iPhone 15 Pro Titanium</option>
+                                    <option value="prod3">Apple Watch Ultra 2</option>
+                                </select>
+                            </div>
+                            
+                            <div class="tool-group">
+                                <label>Modify Price ($):</label>
+                                <input type="number" id="newPrice" value="1.00" step="0.01" class="form-control">
+                            </div>
+                            
+                            <button id="updatePriceBtn" class="btn-danger w-100">Execute UPDATE Query</button>
+                        </div>
+                        
+                        <div class="query-display sm-query mt-4">
+                            <strong>Query Log:</strong><br>
+                            <code id="dashboardSqlQuery">-- Awaiting action --</code>
+                        </div>
+                    </div>
+
+                    <!-- Main Storefront -->
+                    <div class="dashboard-main">
+                        <h2>Live Storefront Preview</h2>
+                        <div class="product-grid">
+                            
+                            <!-- Product 1 -->
+                            <div class="product-card" id="card-prod1">
+                                <div class="product-img-container">
+                                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" alt="MacBook">
+                                </div>
+                                <div class="product-details">
+                                    <h4>MacBook Pro M3 Max</h4>
+                                    <div class="price-row">
+                                        <span class="price-label">Retail:</span>
+                                        <span class="price-val" id="price-prod1">$3,499.00</span>
+                                    </div>
+                                    <button class="btn-buy" data-id="prod1">Buy Now</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 2 -->
+                            <div class="product-card" id="card-prod2">
+                                <div class="product-img-container">
+                                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="iPhone">
+                                </div>
+                                <div class="product-details">
+                                    <h4>iPhone 15 Pro Titanium</h4>
+                                    <div class="price-row">
+                                        <span class="price-label">Retail:</span>
+                                        <span class="price-val" id="price-prod2">$1,199.00</span>
+                                    </div>
+                                    <button class="btn-buy" data-id="prod2">Buy Now</button>
+                                </div>
+                            </div>
+
+                            <!-- Product 3 -->
+                            <div class="product-card" id="card-prod3">
+                                <div class="product-img-container">
+                                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80" alt="Watch">
+                                </div>
+                                <div class="product-details">
+                                    <h4>Apple Watch Ultra 2</h4>
+                                    <div class="price-row">
+                                        <span class="price-label">Retail:</span>
+                                        <span class="price-val" id="price-prod3">$799.00</span>
+                                    </div>
+                                    <button class="btn-buy" data-id="prod3">Buy Now</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Overlay Modal -->
+            <div id="overlay" class="overlay">
+                <div class="modal" id="modalBox">
+                    <h2 id="modalTitle">Success!</h2>
+                    <p id="modalMessage">You are logged in.</p>
+                    <div class="animation-container" id="animationContainer"></div>
+                    <button id="closeModal" class="btn-secondary">Dismiss</button>
+                    <!-- Special button to return to PPT -->
+                    <button id="returnToPPTBtn" class="btn-primary" style="display: none; margin-top: 1rem; width: 100%;">Return to Presentation (Slide 7)</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
